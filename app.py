@@ -6,6 +6,8 @@ REST API endpoint `/api/analyze` that runs Python-based Bayes' Theorem
 diagnostic probability calculations.
 """
 
+import os
+
 from flask import Flask, jsonify, render_template, request
 
 from bayes_agent import parse_and_validate_percentage, run_bayes_diagnosis
@@ -80,5 +82,8 @@ def analyze():
 
 
 if __name__ == "__main__":
-    # Run the Flask development server locally on port 5000
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    # Use Render's PORT environment variable in production, or port 5000 locally
+    port = int(os.environ.get("PORT", 5000))
+    host = "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"
+    debug_mode = os.environ.get("FLASK_DEBUG", "0") == "1"
+    app.run(host=host, port=port, debug=debug_mode)
