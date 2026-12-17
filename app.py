@@ -10,6 +10,7 @@ import os
 
 from flask import Flask, jsonify, render_template, request
 
+from ai_explainer import detect_ai_provider, enhance_explanation_with_ai
 from bayes_agent import parse_and_validate_percentage, run_bayes_diagnosis
 
 app = Flask(__name__)
@@ -24,7 +25,12 @@ def index():
 @app.route("/api/health", methods=["GET"])
 def health_check():
     """Lightweight health-check endpoint to confirm Flask backend connectivity."""
-    return jsonify({"status": "ok", "service": "MediPredict AI"}), 200
+    provider, _ = detect_ai_provider()
+    return jsonify({
+        "status": "ok",
+        "service": "MediPredict AI",
+        "ai_provider": provider or "local_python",
+    }), 200
 
 
 @app.route("/api/analyze", methods=["POST"])
@@ -60,6 +66,9 @@ def analyze():
             specificity_pct=specificity_pct,
             prevalence_pct=prevalence_pct,
         )
+
+        # Optionally enhance natural-language insights if an AI API key is configured
+        analysis = enhance_explanation_with_ai(analysis)
 
         return jsonify({
             "success": True,

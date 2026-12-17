@@ -73,7 +73,14 @@ document.addEventListener("DOMContentLoaded", () => {
     .then((res) => res.json())
     .then((data) => {
       if (data.status === "ok" && backendStatus) {
-        backendStatus.innerHTML = '<span class="dot"></span> Python Flask Connected';
+        const providerMap = {
+          gemini: "Python + Gemini AI Connected",
+          openai: "Python + OpenAI Connected",
+          groq: "Python + Groq AI Connected",
+          local_python: "Python Flask Connected",
+        };
+        const label = providerMap[data.ai_provider] || "Python Flask Connected";
+        backendStatus.innerHTML = `<span class="dot"></span> ${label}`;
       }
     })
     .catch(() => {

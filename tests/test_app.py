@@ -6,12 +6,14 @@ import ast
 import os
 import sys
 import unittest
+from unittest.mock import patch
 
 # Ensure project root is on Python path
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
+from ai_explainer import detect_ai_provider, enhance_explanation_with_ai
 from app import app
 from bayes_agent import parse_and_validate_percentage, run_bayes_diagnosis
 
@@ -22,8 +24,8 @@ class TestMediPredictAI(unittest.TestCase):
         self.client.testing = True
 
     def test_no_math_module_imported(self):
-        """Ensure neither bayes_agent.py nor app.py imports the `math` module."""
-        for filename in ("bayes_agent.py", "app.py"):
+        """Ensure bayes_agent.py, ai_explainer.py, and app.py never import `math`."""
+        for filename in ("bayes_agent.py", "ai_explainer.py", "app.py"):
             filepath = os.path.join(PROJECT_ROOT, filename)
             with open(filepath, "r", encoding="utf-8") as f:
                 tree = ast.parse(f.read(), filename=filepath)
@@ -108,6 +110,20 @@ class TestMediPredictAI(unittest.TestCase):
                 data = res.get_json()
                 self.assertFalse(data["success"])
                 self.assertEqual(data["error_type"], "division_by_zero")
+
+    def test_ai_provider_detection_and_fallback(self):
+        """Verify env var API key detection and safe Python fallback."""
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "AIzaTestKey123"}, clear=True):
+            self.assertEqual(detect_ai_provider(), ("gemini", "AIzaTestKey123"))
+
+        with patch.dict(os.environ, {"API_KEY": "gsk_TestGroqKey"}, clear=True):
+            self.assertEqual(detect_ai_provider(), ("groq", "gsk_TestGroqKey"))
+
+        with patch.dict(os.environ, {}, clear=True):
+            analysis = run_bayes_diagnosis(90, 95, 10)
+            enhanced = enhance_explanation_with_ai(analysis)
+            self.assertEqual(enhanced["calculations"]["posterior_pct"], 66.67)
+            self.assertEqual(enhanced["agent"]["explanation_source"], "Python Bayes Engine")
 
 
 if __name__ == "__main__":
