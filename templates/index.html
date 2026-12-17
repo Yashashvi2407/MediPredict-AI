@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediPredict AI — Smarter Medical Predictions Through Probability</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="MediPredict AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="url(#brandGrad)" />
+            <path d="M16 8V24M8 16H24" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+            <circle cx="23.5" cy="8.5" r="2.5" fill="#67e8f9" />
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0284c7" />
+                <stop offset="1" stop-color="#06b6d4" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>MediPredict AI</strong>
+          <small>Bayes' Theorem Engine</small>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#dashboard">AI Dashboard</a>
+        <a href="#metrics">Key Metrics</a>
+        <a href="#bayes-theorem">Bayes' Theorem</a>
+        <a href="#faq">FAQ</a>
+        <a href="#dashboard" class="nav-cta">Start Diagnosis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Landing Section -->
+    <section class="hero-section">
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Practical 2 • Probabilistic AI Reasoning
+          </div>
+
+          <h1 class="hero-title">
+            MediPredict <span class="gradient-text">AI</span>
+          </h1>
+          <p class="hero-tagline">
+            Smarter Medical Predictions Through Probability
+          </p>
+          <p class="hero-description">
+            An intelligent diagnostic probability agent powered by <strong>Bayes' Theorem</strong>.
+            Enter a medical test's sensitivity, specificity, and disease prevalence to uncover
+            the true probability of disease after a positive test result—explained in clear,
+            everyday language.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#dashboard" id="startDiagnosisBtn" class="btn btn-primary btn-lg">
+              <span>Start Diagnosis</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#how-it-works" class="btn btn-secondary btn-lg">
+              How It Works
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Python Math Engine</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value">Bayes</span>
+              <span class="stat-label">Posterior Inference</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value">Real-Time</span>
+              <span class="stat-label">Step-by-Step Analysis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Representation of AI Medical Assistant -->
+        <div class="hero-visual">
+          <div class="assistant-card">
+            <div class="assistant-header">
+              <div class="assistant-status">
+                <span class="status-dot"></span>
+                <span>MediPredict Assistant • Online</span>
+              </div>
+              <span class="tag-chip">P(Disease | +Test)</span>
+            </div>
+
+            <!-- Custom SVG AI Medical Assistant Illustration -->
+            <div class="assistant-svg-wrap" aria-label="AI Medical Assistant visual representation">
+              <svg class="assistant-svg" viewBox="0 0 380 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Ambient rings -->
+                <circle cx="190" cy="136" r="106" stroke="#bae6fd" stroke-width="1.5" stroke-dasharray="6 6" class="spin-slow" />
+                <circle cx="190" cy="136" r="82" fill="url(#haloGrad)" />
+
+                <!-- Neural network nodes -->
+                <line x1="68" y1="74" x2="132" y2="108" stroke="#7dd3fc" stroke-width="2" />
+                <line x1="68" y1="196" x2="132" y2="162" stroke="#7dd3fc" stroke-width="2" />
+                <line x1="312" y1="74" x2="248" y2="108" stroke="#67e8f9" stroke-width="2" />
+                <line x1="312" y1="196" x2="248" y2="162" stroke="#67e8f9" stroke-width="2" />
+
+                <circle cx="68" cy="74" r="9" fill="#0284c7" />
+                <circle cx="68" cy="74" r="4" fill="#e0f2fe" />
+                <circle cx="68" cy="196" r="9" fill="#0ea5e9" />
+                <circle cx="68" cy="196" r="4" fill="#e0f2fe" />
+                <circle cx="312" cy="74" r="9" fill="#06b6d4" />
+                <circle cx="312" cy="74" r="4" fill="#ecfeff" />
+                <circle cx="312" cy="196" r="9" fill="#0284c7" />
+                <circle cx="312" cy="196" r="4" fill="#e0f2fe" />
+
+                <!-- AI Medical Assistant Avatar -->
+                <rect x="142" y="72" width="96" height="84" rx="26" fill="#0f172a" stroke="#38bdf8" stroke-width="3" />
+                <!-- Antenna -->
+                <line x1="190" y1="72" x2="190" y2="50" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+                <circle cx="190" cy="46" r="7" fill="#06b6d4" />
+                <!-- Visor screen -->
+                <rect x="156" y="92" width="68" height="40" rx="14" fill="#082f49" />
+                <!-- Glowing eyes -->
+                <circle cx="174" cy="112" r="6" fill="#38bdf8" />
+                <circle cx="206" cy="112" r="6" fill="#38bdf8" />
+                <!-- Smile / waveform -->
+                <path d="M174 142C180 147 200 147 206 142" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" />
+
+                <!-- Medical Coat / Torso -->
+                <path d="M126 226C126 190 152 168 190 168C228 168 254 190 254 226V242H126V226Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5" />
+                <!-- Medical Cross Badge -->
+                <rect x="176" y="186" width="28" height="28" rx="8" fill="#0284c7" />
+                <path d="M190 193V207M183 200H197" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+
+                <!-- Heartbeat ECG pulse -->
+                <path d="M36 248H116L128 232L140 262L152 242L162 248H344" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+
+                <defs>
+                  <radialGradient id="haloGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(190 136) rotate(90) scale(82)">
+                    <stop stop-color="#e0f2fe" />
+                    <stop offset="1" stop-color="#f0f9ff" stop-opacity="0.2" />
+                  </radialGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <div class="assistant-footer">
+              <div class="mini-metric">
+                <span class="mini-label">Prior Belief</span>
+                <span class="mini-val">Prevalence</span>
+              </div>
+              <div class="mini-arrow" aria-hidden="true">→</div>
+              <div class="mini-metric">
+                <span class="mini-label">Test Evidence</span>
+                <span class="mini-val">Sens. &amp; Spec.</span>
+              </div>
+              <div class="mini-arrow" aria-hidden="true">→</div>
+              <div class="mini-metric highlight">
+                <span class="mini-label">Posterior</span>
+                <span class="mini-val">True Risk %</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Workflow</span>
+          <h2>How the MediPredict AI Agent Works</h2>
+          <p>
+            A transparent 4-step pipeline combining clinical test parameters with Bayesian probability
+            to translate positive test results into clear insights.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <h3>Enter Test Parameters</h3>
+            <p>
+              Provide the test's <strong>Sensitivity (%)</strong>, <strong>Specificity (%)</strong>,
+              and population <strong>Disease Prevalence (%)</strong> between 0 and 100.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <h3>Python Validation &amp; Decimals</h3>
+            <p>
+              The Flask backend validates inputs, guards against division by zero, and converts
+              each percentage into decimal probabilities.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <h3>Bayes' Theorem Inference</h3>
+            <p>
+              Python computes <strong>True Positives</strong> and <strong>False Positives</strong>
+              to determine the exact posterior probability of having the disease.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">04</div>
+            <h3>AI Agent Interpretation</h3>
+            <p>
+              Results are presented with a visual gauge, step-by-step calculations, a 1,000-person
+              breakdown, and plain-English guidance.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive AI Agent Dashboard -->
+    <section class="section" id="dashboard">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Interactive Diagnostic Engine</span>
+          <h2>AI Medical Diagnosis Dashboard</h2>
+          <p>
+            Enter test accuracy metrics and disease prevalence below, then click
+            <strong>Analyze Results</strong> to run the Python Bayes' Theorem agent.
+          </p>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Left Card: Input Panel -->
+          <div class="card dashboard-input-card">
+            <div class="card-head">
+              <div>
+                <h3>Diagnostic Test Inputs</h3>
+                <p class="card-sub">All values must be percentages from 0 to 100.</p>
+              </div>
+              <span class="backend-pill" id="backendStatus">
+                <span class="dot"></span> Python Flask Ready
+              </span>
+            </div>
+
+            <form id="diagnosisForm" novalidate>
+              <div class="form-group">
+                <label for="sensitivityInput">
+                  Sensitivity (%)
+                  <span class="label-hint">True Positive Rate</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    type="number"
+                    id="sensitivityInput"
+                    name="sensitivity"
+                    min="0"
+                    max="100"
+                    step="any"
+                    placeholder="e.g. 90"
+                    value="90"
+                    required
+                  />
+                  <span class="input-unit">%</span>
+                </div>
+                <small class="field-desc">
+                  Probability the test correctly detects the disease when it is present.
+                </small>
+              </div>
+
+              <div class="form-group">
+                <label for="specificityInput">
+                  Specificity (%)
+                  <span class="label-hint">True Negative Rate</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    type="number"
+                    id="specificityInput"
+                    name="specificity"
+                    min="0"
+                    max="100"
+                    step="any"
+                    placeholder="e.g. 95"
+                    value="95"
+                    required
+                  />
+                  <span class="input-unit">%</span>
+                </div>
+                <small class="field-desc">
+                  Probability the test correctly returns negative when the person is healthy.
+                </small>
+              </div>
+
+              <div class="form-group">
+                <label for="prevalenceInput">
+                  Disease Prevalence (%)
+                  <span class="label-hint">Prior Probability</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    type="number"
+                    id="prevalenceInput"
+                    name="prevalence"
+                    min="0"
+                    max="100"
+                    step="any"
+                    placeholder="e.g. 10"
+                    value="10"
+                    required
+                  />
+                  <span class="input-unit">%</span>
+                </div>
+                <small class="field-desc">
+                  Percentage of the population that actually has the disease before testing.
+                </small>
+              </div>
+
+              <!-- Quick Preset Scenarios -->
+              <div class="presets-box">
+                <span class="presets-title">Quick Test Scenarios:</span>
+                <div class="preset-buttons">
+                  <button type="button" class="preset-btn" data-sens="90" data-spec="95" data-prev="10">
+                    Standard Case (90 / 95 / 10)
+                  </button>
+                  <button type="button" class="preset-btn" data-sens="99" data-spec="95" data-prev="1">
+                    Rare Disease (99 / 95 / 1)
+                  </button>
+                  <button type="button" class="preset-btn" data-sens="92" data-spec="90" data-prev="35">
+                    High Risk Clinic (92 / 90 / 35)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Error Banner -->
+              <div class="alert-error" id="errorBox" role="alert" hidden></div>
+
+              <!-- Primary Action Buttons -->
+              <div class="form-actions">
+                <button type="submit" id="analyzeBtn" class="btn btn-primary btn-full">
+                  <span class="btn-text">Analyze Results</span>
+                  <span class="btn-spinner" hidden></span>
+                </button>
+                <button type="button" id="resetBtn" class="btn btn-ghost">
+                  Reset
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Card: AI Agent Output Panel -->
+          <div class="card dashboard-output-card" id="resultsPanel">
+            <div class="card-head">
+              <div>
+                <h3>AI Agent Diagnostic Report</h3>
+                <p class="card-sub">Posterior probability &amp; clinical reasoning</p>
+              </div>
+              <span class="likelihood-badge neutral" id="likelihoodBadge">Awaiting Analysis</span>
+            </div>
+
+            <!-- Initial Placeholder State -->
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h4>Ready to Analyze Your Test Parameters</h4>
+              <p>
+                Click <strong>Analyze Results</strong> to compute the exact Bayes' Theorem
+                posterior probability, view intermediate calculations, and read the AI agent's explanation.
+              </p>
+            </div>
+
+            <!-- Dynamic Results Content -->
+            <div class="results-content" id="resultsContent" hidden>
+              <!-- Probability Hero Display & Progress Bar -->
+              <div class="probability-box">
+                <div class="prob-top">
+                  <div>
+                    <span class="prob-caption">Posterior Probability P(Disease | Positive Test)</span>
+                    <div class="prob-value-row">
+                      <span class="prob-number" id="posteriorPctValue">0.00%</span>
+                      <span class="prob-decimal" id="posteriorDecValue">(0.0000)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="progress-track" aria-label="Disease probability indicator">
+                  <div class="progress-fill" id="probabilityBar" style="width: 0%;"></div>
+                </div>
+                <div class="progress-scale">
+                  <span>0% (Unlikely)</span>
+                  <span>50%</span>
+                  <span>100% (Very Likely)</span>
+                </div>
+              </div>
+
+              <!-- Agent Natural-Language Insights -->
+              <div class="insights-stack">
+                <div class="insight-card primary-insight">
+                  <h4>Simple English Explanation</h4>
+                  <p id="simpleSummaryText"></p>
+                </div>
+
+                <div class="insight-grid">
+                  <div class="insight-card">
+                    <h4>Positive Test Interpretation (Per 1,000 People)</h4>
+                    <p id="positiveInterpretationText"></p>
+                  </div>
+                  <div class="insight-card">
+                    <h4>Why Disease Prevalence Matters</h4>
+                    <p id="prevalenceExplanationText"></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Intermediate Calculations Table -->
+              <div class="calc-breakdown">
+                <h4>Step-by-Step Intermediate Calculations</h4>
+                <div class="calc-grid">
+                  <div class="calc-row">
+                    <span class="calc-label">1. Decimal Conversion</span>
+                    <span class="calc-math" id="calcDecimals">—</span>
+                  </div>
+                  <div class="calc-row">
+                    <span class="calc-label">2. True Positive = Sensitivity × Prevalence</span>
+                    <span class="calc-math" id="calcTruePos">—</span>
+                  </div>
+                  <div class="calc-row">
+                    <span class="calc-label">3. False Positive = (1 − Specificity) × (1 − Prevalence)</span>
+                    <span class="calc-math" id="calcFalsePos">—</span>
+                  </div>
+                  <div class="calc-row">
+                    <span class="calc-label">4. Total Positive = True Positive + False Positive</span>
+                    <span class="calc-math" id="calcTotalPos">—</span>
+                  </div>
+                  <div class="calc-row highlight-row">
+                    <span class="calc-label">5. Posterior Probability = True Positive ÷ Total Positive</span>
+                    <span class="calc-math" id="calcPosterior">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Medical Disclaimer -->
+              <div class="disclaimer-box" role="note">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18A2 2 0 0 0 3.53 21H20.47A2 2 0 0 0 22.18 18L13.71 3.86A2 2 0 0 0 10.29 3.86Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p id="disclaimerText"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Understanding Sensitivity, Specificity & Prevalence -->
+    <section class="section section-alt" id="metrics">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Diagnostic Foundations</span>
+          <h2>Understanding the Three Core Metrics</h2>
+          <p>
+            Every diagnostic test balances detection power, accuracy on healthy patients,
+            and real-world disease rarity.
+          </p>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <div class="metric-icon blue" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Understanding Sensitivity</h3>
+            <p>
+              <strong>Sensitivity</strong> measures how well a test detects a disease when the
+              patient truly has it (the <em>True Positive Rate</em>). A 90% sensitivity means
+              90 out of 100 sick patients test positive, while 10 receive a false negative.
+            </p>
+            <div class="formula-tag">Sensitivity = TP / (TP + FN)</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-icon cyan" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Understanding Specificity</h3>
+            <p>
+              <strong>Specificity</strong> measures how well a test avoids false alarms in healthy
+              individuals (the <em>True Negative Rate</em>). A 95% specificity means 95 out of 100
+              healthy people test negative, while 5% receive a false positive.
+            </p>
+            <div class="formula-tag">Specificity = TN / (TN + FP)</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-icon navy" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M17 21V19C17 16.7909 15.2091 15 13 15H5C2.79086 15 1 16.7909 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                <path d="M23 21V19C22.9986 17.1771 21.765 15.5857 20 15.13M16 3.13C17.7699 3.58317 19.0078 5.17799 19.0078 7.005C19.0078 8.83201 17.7699 10.4268 16 10.88" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Understanding Disease Prevalence</h3>
+            <p>
+              <strong>Disease Prevalence</strong> is the prior probability—how common the condition is
+              in the tested population. When prevalence is low, even an accurate test can yield many
+              false positives simply because healthy people vastly outnumber sick people.
+            </p>
+            <div class="formula-tag">Prior = P(Disease)</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Bayes' Theorem -->
+    <section class="section" id="bayes-theorem">
+      <div class="container">
+        <div class="bayes-panel">
+          <div class="bayes-text">
+            <span class="section-kicker">Mathematical Core</span>
+            <h2>About Bayes' Theorem</h2>
+            <p>
+              Formulated by Reverend Thomas Bayes in the 18th century, <strong>Bayes' Theorem</strong>
+              provides a principled way to update our belief about an event when new evidence arrives.
+              In medical AI, it prevents the classic <em>base-rate fallacy</em> by combining test accuracy
+              with prior disease prevalence.
+            </p>
+            <p>
+              Instead of asking "How accurate is this test when someone is sick?", Bayes' Theorem
+              answers the question patients and clinicians actually care about:
+              <strong>"Given a positive test result, what is the probability the person has the disease?"</strong>
+            </p>
+          </div>
+
+          <div class="bayes-formula-card">
+            <div class="formula-header">Bayes' Theorem Formula</div>
+            <div class="formula-equation">
+              <div class="eq-main">
+                P(Disease | +Test) =
+                <span class="fraction">
+                  <span class="num">True Positive</span>
+                  <span class="den">True Positive + False Positive</span>
+                </span>
+              </div>
+            </div>
+            <ul class="formula-list">
+              <li><code>True Positive</code> = Sensitivity × Prevalence</li>
+              <li><code>False Positive</code> = (1 − Specificity) × (1 − Prevalence)</li>
+              <li><code>Posterior Probability</code> = True Positive ÷ Total Positive</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Common questions about Bayesian medical probability and how MediPredict AI works.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Why can a 99% accurate test still result in a low disease probability?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                When a disease is very rare (for example, 1% prevalence), 99% of the population is healthy.
+                Even a small false-positive rate (such as 5% when specificity is 95%) applies to that huge
+                healthy group, generating more false positives than true positives. Bayes' Theorem accounts for
+                both groups accurately.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Is the calculation performed by an LLM or by Python?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                All probability calculations are performed deterministically by the Python Flask backend
+                using pure arithmetic (without even importing the <code>math</code> library). No LLM
+                guesses or generates the numbers.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Can I use MediPredict AI as a confirmed medical diagnosis?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                No. MediPredict AI is strictly an educational and decision-support probability tool built
+                for AI &amp; ML coursework. A positive test result must always be evaluated by a licensed
+                physician alongside symptoms, medical history, and confirmatory testing.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What happens if I enter invalid numbers or cause division by zero?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Both the frontend and Python Flask backend validate that every input is a finite number
+                between 0 and 100. If True Positive + False Positive equals zero (for instance, 0% prevalence
+                with 100% specificity), the backend safely catches the division-by-zero condition and returns
+                a clear explanation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-text">
+            <strong>MediPredict AI</strong>
+            <small>Smarter Medical Predictions Through Probability</small>
+          </span>
+        </div>
+        <p class="footer-desc">
+          BTech Artificial Intelligence &amp; Machine Learning — Practical 2: Implementation of Bayes' Theorem.
+          Built with Python Flask, HTML5, CSS3, and JavaScript.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#dashboard">AI Dashboard</a>
+        <a href="#metrics">Sensitivity &amp; Specificity</a>
+        <a href="#bayes-theorem">About Bayes' Theorem</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="footer-info">
+        <h4>Academic &amp; Safety Notice</h4>
+        <p>
+          Calculations follow exact Bayesian inference in pure Python without external math libraries.
+          Educational demonstration only — not a substitute for clinical medical advice.
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 MediPredict AI • Practical 2 Bayes' Theorem Project</span>
+      <span>Python Flask + Vanilla JS</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
